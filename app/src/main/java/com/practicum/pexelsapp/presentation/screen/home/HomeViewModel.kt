@@ -7,10 +7,10 @@ import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import androidx.paging.map
-import com.practicum.pexelsapp.presentation.mapper.toUiModel
 import com.practicum.pexelsapp.domain.usecase.GetCuratedPhotosUseCase
 import com.practicum.pexelsapp.domain.usecase.GetFeaturedCollectionsUseCase
 import com.practicum.pexelsapp.domain.usecase.SearchPhotosUseCase
+import com.practicum.pexelsapp.presentation.mapper.toUiModel
 import com.practicum.pexelsapp.presentation.model.PhotoUiModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -120,10 +120,3 @@ data class HomeState(
     val searchQuery: String = "",
     val isReady: Boolean = false
 )
-
-sealed class HomeUiState {
-    object Loading : HomeUiState()
-    object Success : HomeUiState()
-    object Empty : HomeUiState()
-    object Error : HomeUiState()
-}

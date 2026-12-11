@@ -133,4 +133,10 @@ private fun HomeContent(
     }
 }
 
-
+/** Screen-level state derived from Paging load states in the composable. */
+sealed class HomeUiState {
+    object Loading : HomeUiState()
+    object Success : HomeUiState()
+    object Empty : HomeUiState()
+    object Error : HomeUiState()
+}

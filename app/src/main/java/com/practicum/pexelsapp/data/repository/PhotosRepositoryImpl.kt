@@ -84,12 +84,6 @@ class PhotosRepositoryImpl @Inject constructor(
         }
     }
 
-    override fun getCollectionsFlow(): Flow<List<String>> {
-        return photoDao.getAllCollections()
-            .map { list -> list.map { it.title } }
-            .flowOn(Dispatchers.IO)
-    }
-
     override suspend fun getPhotoById(id: Int): Result<Photo> {
         return try {
             val photoDto = api.getPhotoById(id)

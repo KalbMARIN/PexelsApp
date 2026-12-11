@@ -14,8 +14,6 @@ interface PhotosRepository {
 
     suspend fun getFeaturedCollections(): Result<List<String>>
 
-    fun getCollectionsFlow(): Flow<List<String>>
-
     suspend fun getPhotoById(id: Int): Result<Photo>
 
     fun getBookmarks(): Flow<PagingData<Photo>>

@@ -31,20 +31,12 @@ fun BookmarksScreen(
     val isEmpty =
         pagingPhotos.loadState.refresh is LoadState.NotLoading && pagingPhotos.itemCount == 0
 
-
-
     BookmarksContent(
         photos = pagingPhotos,
         isLoading = isLoading,
         isEmpty = isEmpty,
-        onExploreClick = {
-            viewModel.processCommand(BookmarksCommand.ExploreClicked)
-            onExploreClick()
-        },
-        onPhotoClick = { id ->
-            viewModel.processCommand(BookmarksCommand.PhotoClicked(id))
-            onPhotoClick(id)
-        }
+        onExploreClick = onExploreClick,
+        onPhotoClick = onPhotoClick
     )
 }
 
