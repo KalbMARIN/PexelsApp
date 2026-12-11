@@ -1,27 +1,54 @@
 # 📸 Pexels App
 
+An Android client for the [Pexels](https://www.pexels.com) photo API: browse curated photos, search by keyword or featured collection, view details, download and bookmark photos.
 
 ## 🚀 Key Features
 
 *   **🎨 Modern UI** — Fully built with Jetpack Compose, featuring Edge-to-Edge support and a native Dark Mode.
 *   **🔍 Smart Search** — Keyword-based search functionality with dynamic featured collections.
 *   **💾 Advanced Caching** — Robust offline support using Room database integrated with Paging 3.
-*   **⚡ Pro Performance** — Smooth Staggered Grid, image zooming, and elegant loading animations.
+*   **⚡ Performance** — Staggered grid, image zooming and shimmer loading placeholders.
 
 ---
 
 ## 🛠 Tech Stack
 
-The application demonstrates the best practices of modern Android development:
+- **Language:** [Kotlin](https://kotlinlang.org), [Coroutines & Flow](https://kotlinlang.org/docs/coroutines-overview.html)
+- **UI:** [Jetpack Compose](https://developer.android.com/compose), Material 3
+- **Dependency Injection:** [Hilt](https://developer.android.com/training/dependency-injection/hilt-android)
+- **Networking:** [Retrofit](https://square.github.io/retrofit/) & [Kotlinx Serialization](https://kotlinlang.org/docs/serialization.html)
+- **Local Database:** [Room](https://developer.android.com/training/data-storage/room)
+- **Pagination:** [Paging 3](https://developer.android.com/topic/libraries/architecture/paging/v3-overview)
+- **Image Loading:** [Coil 3](https://coil-kt.github.io/coil/)
+- **Testing:** JUnit 4, [kotlinx-coroutines-test](https://kotlinlang.org/api/kotlinx.coroutines/kotlinx-coroutines-test/), hand-written fakes
 
-- **Language:** [Kotlin](https://kotlinlang.org)
-- **UI:** [Jetpack Compose](https://android.com)
-- **Dependency Injection:** [Hilt](https://android.com)
-- **Networking:** [Retrofit](https://github.io) & [Kotlinx Serialization](https://kotlinlang.orgdocs/serialization.html)
-- **Local Database:** [Room](https://android.com)
-- **Pagination:** [Paging 3](https://android.com)
-- **Image Loading:** [Coil](https://github.io)
-- **Architecture:** MVVM, Clean Architecture, Use Cases, Repository Pattern
+---
+
+## 🏗 Architecture
+
+Clean Architecture split into three layers, with dependencies pointing inwards:
+
+- **domain** — `Photo` entity, `PhotosRepository` interface and use cases. Pure Kotlin, no Android or Compose dependencies.
+- **data** — Retrofit API, Room DAO, `PagingSource`, DTO/entity mappers and `PhotosRepositoryImpl`.
+- **presentation** — Compose screens, ViewModels, UI models and the domain → UI mappers.
+
+The presentation layer follows **MVVM with unidirectional data flow**: each screen sends
+user intents to its ViewModel as a sealed `Command` (`HomeCommand`, `DetailsCommand`),
+and the ViewModel exposes immutable state through `StateFlow`.
+
+---
+
+## 🧪 Tests
+
+Unit tests cover the main logic:
+
+- `HomeViewModel` — search debounce, switching between curated and search feeds, category ordering
+- `DetailsViewModel` — loading from bookmarks vs. network, error state, bookmark toggling
+- `PhotosRepositoryImpl` — featured collections cache TTL and fallback to cache when offline
+
+```bash
+./gradlew testDebugUnitTest
+```
 
 ---
 
@@ -36,5 +63,8 @@ The application demonstrates the best practices of modern Android development:
 ## ⚙️ Installation
 
 1. Clone the repository
-2. Open local.properties in the project root and add your [Pexels API Key](https://pexels.com): PEXELS_API_KEY=your_api_key_here  
-3. Build and Run!
+2. Get a free [Pexels API key](https://www.pexels.com/api/) and add it to `local.properties` in the project root:
+   ```properties
+   PEXELS_API_KEY=your_api_key_here
+   ```
+3. Build and run.
