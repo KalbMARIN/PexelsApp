@@ -56,6 +56,7 @@ class MainActivity : ComponentActivity() {
                         val window = (view.context as Activity).window
                         val controller = WindowCompat.getInsetsController(window, view)
                         controller.isAppearanceLightStatusBars = !isDarkTheme
+                        controller.isAppearanceLightNavigationBars = !isDarkTheme
                     }
                 }
 
