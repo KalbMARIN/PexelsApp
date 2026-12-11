@@ -38,6 +38,9 @@ fun downloadPhoto(
             }
         }
     }
+    // ACTION_DOWNLOAD_COMPLETE is sent by the DownloadProvider, which runs as a separate
+    // app rather than the system UID, so a NOT_EXPORTED receiver would never get it on
+    // Android 14+. The receiver only reacts to our own downloadId.
     ContextCompat.registerReceiver(
         context,
         receiver,
