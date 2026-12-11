@@ -1,8 +1,5 @@
 package com.practicum.pexelsapp.domain.entity
 
-import androidx.compose.runtime.Immutable
-
-@Immutable
 data class Photo(
     val id: Int,
     val url: String,

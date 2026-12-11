@@ -7,7 +7,7 @@ import androidx.lifecycle.viewModelScope
 import androidx.paging.PagingData
 import androidx.paging.cachedIn
 import androidx.paging.map
-import com.practicum.pexelsapp.data.mapper.toUiModel
+import com.practicum.pexelsapp.presentation.mapper.toUiModel
 import com.practicum.pexelsapp.domain.usecase.GetCuratedPhotosUseCase
 import com.practicum.pexelsapp.domain.usecase.GetFeaturedCollectionsUseCase
 import com.practicum.pexelsapp.domain.usecase.SearchPhotosUseCase

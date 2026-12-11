@@ -5,7 +5,6 @@ import com.practicum.pexelsapp.data.dto.PhotoSourcesDto
 import com.practicum.pexelsapp.data.local.PhotoCacheEntity
 import com.practicum.pexelsapp.data.local.PhotoEntity
 import com.practicum.pexelsapp.domain.entity.Photo
-import com.practicum.pexelsapp.presentation.model.PhotoUiModel
 
 fun PhotoDto.toCacheEntity(): PhotoCacheEntity {
     return PhotoCacheEntity(
@@ -81,26 +80,5 @@ fun PhotoDto.toDomain(): Photo {
         photographer = this.photographer,
         alt = this.alt,
         photographerUrl = this.photographerUrl
-    )
-}
-
-fun Photo.toUiModel(): PhotoUiModel {
-    return PhotoUiModel(
-        id = id,
-        url = url,
-        largeUrl = largeUrl,
-        photographer = photographer,
-        alt = alt
-    )
-}
-
-fun PhotoUiModel.toDomain(): Photo {
-    return Photo(
-        id = id,
-        url = url,
-        largeUrl = largeUrl,
-        photographer = photographer,
-        alt = alt,
-        photographerUrl = ""
     )
 }

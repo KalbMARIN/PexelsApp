@@ -9,5 +9,6 @@ data class PhotoUiModel(
     val largeUrl: String,
     val photographer: String,
     val alt: String,
+    val photographerUrl: String = "",
     val photographerNameWithPrefix: String = "By $photographer"
 )

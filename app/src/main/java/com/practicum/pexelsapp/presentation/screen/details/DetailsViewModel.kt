@@ -4,12 +4,12 @@ import androidx.compose.runtime.Immutable
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.practicum.pexelsapp.data.mapper.toDomain
-import com.practicum.pexelsapp.data.mapper.toUiModel
 import com.practicum.pexelsapp.domain.usecase.GetBookmarkedPhotoByIdUseCase
 import com.practicum.pexelsapp.domain.usecase.GetPhotoByIdUseCase
 import com.practicum.pexelsapp.domain.usecase.IsPhotoBookmarkedUseCase
 import com.practicum.pexelsapp.domain.usecase.ToggleBookmarkUseCase
+import com.practicum.pexelsapp.presentation.mapper.toDomain
+import com.practicum.pexelsapp.presentation.mapper.toUiModel
 import com.practicum.pexelsapp.presentation.model.PhotoUiModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
