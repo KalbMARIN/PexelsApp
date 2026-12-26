@@ -2,10 +2,11 @@
 
 An Android client for the [Pexels](https://www.pexels.com) photo API: browse curated photos, search by keyword or featured collection, view details, download and bookmark photos.
 
-
+<table align="center"><tr><td>
 
 https://github.com/user-attachments/assets/ccaba147-6f5d-43dc-9059-614b1af65c7f
 
+</td></tr></table>
 
 ## 🚀 Key Features
 
