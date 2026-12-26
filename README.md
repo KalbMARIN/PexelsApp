@@ -3,11 +3,11 @@
 An Android client for the [Pexels](https://www.pexels.com) photo API: browse curated photos, search by keyword or featured collection, view details, download and bookmark photos.
 
 <p align="center">
-  <a href="https://github.com/KalbMARIN/PexelsApp/blob/main/.github/media/promo.mp4">
+  <a href="https://github.com/KalbMARIN/PexelsApp/raw/main/.github/media/promo.mp4">
     <img src=".github/media/promo.gif" width="280" alt="Pexels App promo: feed, search, photo details, bookmarks, dark theme and download">
   </a>
   <br>
-  <a href="https://github.com/KalbMARIN/PexelsApp/blob/main/.github/media/promo.mp4">▶ Watch with sound</a>
+  <a href="https://github.com/KalbMARIN/PexelsApp/raw/main/.github/media/promo.mp4">▶ Download the video with sound (MP4, 4 MB)</a>
 </p>
 
 ## 🚀 Key Features
