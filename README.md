@@ -36,7 +36,7 @@ https://github.com/user-attachments/assets/ccaba147-6f5d-43dc-9059-614b1af65c7f
 
 ## Tech stack
 
-| | |
+| Area | Tools |
 | :--- | :--- |
 | **Language** | Kotlin, Coroutines, Flow |
 | **UI** | Jetpack Compose, Material 3, Navigation Compose |
